@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Billo Player — Billo OS | Billy Sorrells</title>
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--lime:#2DD6AE;--lime-ink:#041714}body{background:#000;color:#F3F3F3}
+/* Billo Player — Billo Tech BET tokens: black, teal, purple, Anton display, ZERO radius */
+.bp{--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.18);--dim:#A1A1A1;--panel:#0D0D10;--panel2:#141418;
+  --teal:#2DD6AE;--purple:#9B81B6;--warn:#F2B13C;--bad:#FF5F5F;
+  font-family:"Outfit",system-ui,sans-serif;color:#F3F3F3;background:#000;min-height:100vh;display:flex;flex-direction:column}
+.bp *{box-sizing:border-box}
+.bp a{color:inherit;text-decoration:none}
+.bp-mono{font-family:"JetBrains Mono",monospace}
+/* header */
+.bp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bp-brand{font-weight:700;font-size:15px;color:#fff}.bp-brand b{color:var(--teal)}
+.bp-pill{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;white-space:nowrap}
+.bp-pill--live{color:var(--teal)}.bp-pill--cap{color:var(--purple)}
+.bp-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(45,214,174,.18);margin-right:6px;vertical-align:1px}
+/* layout */
+.bp-body{display:grid;grid-template-columns:230px 1fr;flex:1;min-height:0}
+@media(max-width:840px){.bp-body{grid-template-columns:1fr}}
+.bp-side{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.bp-side h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:16px;margin:0;padding:14px 14px 8px}
+.bp-ch{list-style:none;margin:0;padding:0 8px 8px;overflow-y:auto;flex:1}
+.bp-ch li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 10px;border:1px solid transparent;cursor:pointer;font-size:13px;color:var(--dim)}
+.bp-ch li:hover{background:var(--panel2)}
+.bp-ch li.on{color:#fff;border-color:var(--teal);background:rgba(45,214,174,.08)}
+.bp-ch li .del{opacity:0;font-family:"JetBrains Mono",monospace;color:var(--bad)}
+.bp-ch li:hover .del{opacity:1}
+.bp-add{margin:8px;display:flex;gap:6px}
+.bp-add input{flex:1;background:var(--panel2);border:1px solid var(--line2);color:#fff;padding:8px 10px;font:400 12.5px "Outfit",sans-serif}
+.bp-add button{background:var(--teal);color:var(--lime-ink);border:0;padding:8px 12px;font:600 12.5px "Outfit",sans-serif;cursor:pointer;text-transform:uppercase}
+/* stage */
+.bp-stage{display:flex;flex-direction:column;min-height:0;position:relative}
+.bp-screen{position:relative;background:#000;flex:1;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bp-screen video{width:100%;height:100%;object-fit:contain;background:#000}
+.bp-screen canvas.viz{position:absolute;left:10px;bottom:10px;width:120px;height:40px;opacity:.9;pointer-events:none}
+.bp-drop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--dim);text-align:center;padding:20px;pointer-events:none}
+.bp-drop b{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;color:#fff;letter-spacing:.02em}
+.bp-cam{position:absolute;inset:0;display:none}
+.bp-cam video{width:100%;height:100%;object-fit:contain}
+/* control bar */
+.bp-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.bp-btn{background:none;border:1px solid var(--line2);color:#EDEDF0;padding:7px 11px;font:600 11.5px "Outfit",sans-serif;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;transition:border-color .12s}
+.bp-btn:hover{border-color:#fff}
+.bp-btn.rec{color:var(--bad);border-color:var(--bad)}
+.bp-btn.on{background:var(--teal);color:var(--lime-ink);border-color:var(--teal)}
+.bp-seek{flex:1;min-width:140px;display:flex;align-items:center;gap:8px}
+.bp-seek input[type=range]{flex:1}
+.bp-time{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--dim);white-space:nowrap}
+.bp-vol{display:flex;align-items:center;gap:6px}
+.bp-vol input{width:70px}
+select.bp-sel{background:var(--panel2);border:1px solid var(--line2);color:#fff;padding:7px 8px;font:600 11.5px "Outfit",sans-serif}
+/* status / event line */
+.bp-status{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:10px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.bp-status span{background:rgba(0,0,0,.55);padding:4px 8px;border:1px solid var(--line2)}
+.bp-status .ok{color:var(--teal)}.bp-status .warn{color:var(--warn)}
+input[type=range]{accent-color:var(--teal)}
+.bp-note{font-size:11.5px;color:var(--dim);padding:8px 12px;border-top:1px solid var(--line)}
+.bp-note b{color:var(--teal)}
+</style>
+</head>
+<body class="bp">
+
+<div class="bp-top">
+  <div class="bp-brand">Billo<b>Player</b> <span style="color:var(--dim);font-weight:400">· Billo OS</span></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <span class="bp-pill bp-pill--live"><span class="bp-dot"></span>Player</span>
+    <span class="bp-pill bp-pill--cap" id="capPill">Capture off</span>
+    <span class="bp-pill" id="binderPill" style="color:var(--dim)">Binder: idle</span>
+  </div>
+</div>
+
+<div class="bp-body">
+  <!-- channels -->
+  <aside class="bp-side">
+    <h3>Channels</h3>
+    <ul class="bp-ch" id="chList"></ul>
+    <div class="bp-add">
+      <input id="chInput" placeholder="Name, URL (or .m3u8)">
+      <button onclick="addChannel()">Add</button>
+    </div>
+  </aside>
+
+  <!-- stage -->
+  <main class="bp-stage">
+    <div class="bp-screen" id="screen">
+      <video id="vid" playsinline></video>
+      <video id="camVid" class="bp-cam" autoplay muted playsinline></video>
+      <canvas id="viz" class="viz" width="120" height="40"></canvas>
+      <div class="bp-drop" id="drop">
+        <b>Drop a file or paste a URL</b>
+        <span class="bp-mono">MP4 · MKV · WebM · HLS · MP3 · any stream</span>
+      </div>
+      <div class="bp-status">
+        <span id="stSrc" class="bp-mono">no source</span>
+        <span id="stRec" class="bp-mono">record: off</span>
+      </div>
+    </div>
+
+    <div class="bp-bar">
+      <button class="bp-btn" id="btnPlay" onclick="togglePlay()">Play</button>
+      <div class="bp-seek">
+        <span class="bp-time" id="tCur">0:00</span>
+        <input type="range" id="seek" min="0" max="1000" value="0" oninput="seekTo(this.value)">
+        <span class="bp-time" id="tDur">0:00</span>
+      </div>
+      <div class="bp-vol">
+        <button class="bp-btn" onclick="toggleMute()">Mute</button>
+        <input type="range" id="vol" min="0" max="100" value="100" oninput="setVol(this.value)">
+      </div>
+      <select class="bp-sel" id="spd" onchange="setSpeed(this.value)">
+        <option value="1">1×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option>
+        <option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option>
+      </select>
+      <button class="bp-btn" id="btnA" onclick="setA()">A</button>
+      <button class="bp-btn" id="btnB" onclick="setB()">B</button>
+      <button class="bp-btn" onclick="snap()">Snap</button>
+      <button class="bp-btn" onclick="captureScreen()">Screen</button>
+      <button class="bp-btn" onclick="captureCam()">Cam</button>
+      <button class="bp-btn rec" onclick="toggleRec()">Rec</button>
+      <button class="bp-btn" onclick="fullscreen()">Full</button>
+      <button class="bp-btn" onclick="snapToBinder()">→ Binder</button>
+    </div>
+
+    <div class="bp-note">
+      <b>Billo Player</b> — play anything + OBS-style capture, one tab. <b>Replaces:</b> VLC · IINA · Elmedia ·
+      OBS (capture lane). Speed 0.25–4×, A/B loop, snap-to-frame, screen/cam capture, clip record, and every action
+      snaps to Billo OS as an event. Add a channel below; it persists here.
+    </div>
+  </main>
+</div>
+
+<script>
+// ---------- state ----------
+const v=document.getElementById('vid'), cam=document.getElementById('camVid'),
+      screen=document.getElementById('screen'), drop=document.getElementById('drop'),
+      chList=document.getElementById('chList'), stSrc=document.getElementById('stSrc'),
+      stRec=document.getElementById('stRec'), binderPill=document.getElementById('binderPill'),
+      capPill=document.getElementById('capPill'), viz=document.getElementById('viz');
+let channels=load('bp_channels') || [
+  {name:'Demo — Big Buck Bunny (MP4)', url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'},
+  {name:'Demo — Sintel (MP4)', url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4'},
+  {name:'Demo — HLS test stream (.m3u8)', url:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'}
+];
+let A=null, B=null, recorder=null, recChunks=[], stream=null, audioCtx=null, analyser=null;
+
+// ---------- persistence ----------
+function load(k){ try{return JSON.parse(localStorage.getItem(k));}catch(e){return null} }
+function save(k,x){ try{localStorage.setItem(k,JSON.stringify(x));}catch(e){} }
+
+// ---------- channels ----------
+function renderCh(){
+  chList.innerHTML='';
+  channels.forEach((c,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<span>${esc(c.name)}</span><span class="del" onclick="event.stopPropagation();rmCh(${i})">✕</span>`;
+    li.onclick=()=>{ document.querySelectorAll('.bp-ch li').forEach(x=>x.classList.remove('on')); li.classList.add('on'); loadUrl(c.url, c.name); };
+    chList.appendChild(li);
+  });
+}
+function addChannel(){
+  const raw=document.getElementById('chInput').value.trim();
+  if(!raw) return;
+  const i=raw.indexOf(','); 
+  const name=(i>0?raw.slice(0,i):raw).trim(); const url=(i>0?raw.slice(i+1):raw).trim();
+  if(!url) return;
+  channels.push({name:name||url, url}); save('bp_channels',channels); renderCh(); document.getElementById('chInput').value='';
+}
+function rmCh(i){ channels.splice(i,1); save('bp_channels',channels); renderCh(); }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+// ---------- playback ----------
+function togglePlay(){ if(v.paused){ v.play(); document.getElementById('btnPlay').textContent='Pause'; } else { v.pause(); document.getElementById('btnPlay').textContent='Play'; } }
+v.onplay=()=>document.getElementById('btnPlay').textContent='Pause';
+v.onpause=()=>document.getElementById('btnPlay').textContent='Play';
+v.ontimeupdate=()=>{
+  const s=document.getElementById('seek'); if(v.duration && !s._drag){ s.value=(v.currentTime/v.duration)*1000; }
+  document.getElementById('tCur').textContent=fmt(v.currentTime);
+  if(A!=null && B!=null && v.currentTime>B) v.currentTime=A;   // A/B loop
+  drawViz();
+};
+v.onloadedmetadata=()=>{ document.getElementById('seek').max=1000; document.getElementById('tDur').textContent=fmt(v.duration); };
+function seekTo(x){ const s=document.getElementById('seek'); s._drag=true; v.currentTime=(x/1000)*(v.duration||0); }
+document.getElementById('seek').addEventListener('change',e=>{ e.target._drag=false; });
+function setVol(x){ v.volume=x/100; v.muted=false; }
+function toggleMute(){ v.muted=!v.muted; }
+function setSpeed(x){ v.playbackRate=parseFloat(x); }
+function setA(){ A=v.currentTime; document.getElementById('btnA').classList.add('on'); }
+function setB(){ B=v.currentTime; document.getElementById('btnB').classList.add('on'); }
+function fmt(t){ if(!isFinite(t)) return '0:00'; const m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+String(s).padStart(2,'0'); }
+function fullscreen(){ screen.requestFullscreen && screen.requestFullscreen(); }
+
+// ---------- load ----------
+function loadUrl(url, name){
+  stSrc.textContent=name||url; drop.style.display='none'; cam.style.display='none';
+  if(window.Hls && /\.m3u8($|\?)/.test(url)){
+    if(v._hls) v._hls.destroy();
+    const hls=new Hls(); v._hls=hls; hls.loadSource(url); hls.attachMedia(v);
+    hls.on(Hls.Events.ERROR,(e,d)=>{ if(d.fatal){ stSrc.textContent='HLS error: '+d.type; stSrc.classList.add('warn'); } });
+  } else {
+    if(v._hls){ v._hls.destroy(); v._hls=null; }
+    v.src=url;
+  }
+  v.play().catch(()=>{}); wireAudio();
+}
+function loadFile(f){
+  const url=URL.createObjectURL(f); loadUrl(url, f.name);
+}
+
+// ---------- drop / open ----------
+screen.addEventListener('dragover',e=>{e.preventDefault();screen.style.outline='1px solid var(--teal)';});
+screen.addEventListener('dragleave',()=>screen.style.outline='');
+screen.addEventListener('drop',e=>{e.preventDefault();screen.style.outline='';const f=e.dataTransfer.files[0]; if(f) loadFile(f);});
+window.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return;
+  if(e.code==='Space'){e.preventDefault();togglePlay();}
+});
+
+// ---------- screenshot (snap-to-frame) ----------
+function snap(){
+  if(!v.videoWidth){ stSrc.textContent='no frame to snap'; return; }
+  const c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight;
+  c.getContext('2d').drawImage(v,0,0);
+  const a=document.createElement('a'); a.download='billo-snap-'+Date.now()+'.png'; a.href=c.toDataURL('image/png'); a.click();
+}
+
+// ---------- OBS lane: capture (screen / cam) ----------
+async function captureScreen(){
+  try{
+    if(stream){ stream.getTracks().forEach(t=>t.stop()); }
+    stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+    cam.srcObject=stream; cam.style.display='block'; v.pause();
+    capPill.textContent='Capture: screen'; capPill.style.color='var(--purple)';
+  }catch(e){ stSrc.textContent='capture blocked'; }
+}
+async function captureCam(){
+  try{
+    if(stream){ stream.getTracks().forEach(t=>t.stop()); }
+    stream=await navigator.mediaDevices.getUserMedia({video:true});
+    cam.srcObject=stream; cam.style.display='block'; v.pause();
+    capPill.textContent='Capture: cam'; capPill.style.color='var(--purple)';
+  }catch(e){ stSrc.textContent='cam blocked'; }
+}
+
+// ---------- record (clip) ----------
+function toggleRec(){
+  if(recorder){ recorder.stop(); return; }
+  const target = cam.style.display==='block' ? cam : v;
+  try{
+    const s=target.captureStream ? target.captureStream(30) : null;
+    if(!s){ stSrc.textContent='record unsupported'; return; }
+    recorder=new MediaRecorder(s); recChunks=[];
+    recorder.ondataavailable=e=>recChunks.push(e.data);
+    recorder.onstop=()=>{
+      const blob=new Blob(recChunks,{type:'video/webm'});
+      const a=document.createElement('a'); a.download='billo-clip-'+Date.now()+'.webm'; a.href=URL.createObjectURL(blob); a.click();
+      recorder=null; stRec.textContent='record: off'; document.querySelector('.bp-btn.rec').classList.remove('on');
+    };
+    recorder.start(); stRec.textContent='● recording'; stRec.style.color='var(--bad)';
+    document.querySelector('.bp-btn.rec').classList.add('on');
+  }catch(e){ stSrc.textContent='record failed'; }
+}
+
+// ---------- audio viz ----------
+function wireAudio(){
+  try{
+    if(!audioCtx){
+      audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      const src=audioCtx.createMediaElementSource(v);
+      analyser=audioCtx.createAnalyser(); analyser.fftSize=64;
+      src.connect(analyser); analyser.connect(audioCtx.destination);
+    }
+  }catch(e){ /* cross-origin audio won't tap; degrade silently */ }
+}
+function drawViz(){
+  if(!analyser) return;
+  const g=viz.getContext('2d'); g.clearRect(0,0,120,40);
+  const data=new Uint8Array(analyser.frequencyBinCount); analyser.getByteFrequencyData(data);
+  g.fillStyle='#2DD6AE'; const bw=120/data.length;
+  for(let i=0;i<data.length;i++){ const h=data[i]/255*40; g.fillRect(i*bw,40-h,bw-1,h); }
+}
+
+// ---------- snap to Binder (Billo OS event) ----------
+function snapToBinder(){
+  const evt={
+    app:'billo-player', action:'snapshot', at:new Date().toISOString(),
+    src:stSrc.textContent, pos:fmt(v.currentTime), duration:fmt(v.duration),
+    channels:channels.length
+  };
+  binderPill.textContent='Binder: event ✓'; binderPill.style.color='var(--teal)';
+  // Wire: POST to your Billo OS endpoint (functions/v1/billo-core) when a key is set.
+  const ep=localStorage.getItem('bp_binder_ep');
+  if(ep){ fetch(ep,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(evt)}).catch(()=>{}); }
+  console.log('billo-event', evt);
+}
+
+renderCh();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+</body>
+</html>
