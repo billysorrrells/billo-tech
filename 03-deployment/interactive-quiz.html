@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Story City — Boss Battle Quiz (4th Grade ELAR)</title>
+<style>
+  :root{--bg:#0a0a0a;--panel:#161616;--panel2:#1f1f1f;--line:rgba(201,168,76,.25);
+    --gold:#c9a84c;--gold-bright:#e8c764;--teal:#35c0a0;--red:#e84545;--text:#ece6d8;--muted:#9c9584;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',Helvetica,Arial,sans-serif;
+    background-image:radial-gradient(800px 460px at 85% -10%, rgba(201,168,76,.14), transparent 60%),
+      radial-gradient(700px 460px at -10% 110%, rgba(53,192,160,.10), transparent 60%);min-height:100vh;}
+  .wrap{max-width:760px;margin:0 auto;padding:26px 18px 70px}
+  header{text-align:center;padding:10px 0 18px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;letter-spacing:.35em;text-transform:uppercase;font-size:10px;color:var(--gold)}
+  h1{font-family:'Bebas Neue',Impact,'Arial Black',sans-serif;font-style:italic;text-transform:uppercase;font-size:44px;
+    margin:4px 0 4px;letter-spacing:.02em;text-shadow:0 0 26px rgba(201,168,76,.4)}
+  .hud{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:6px 0}
+  .pill{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;padding:6px 14px;border:1px solid var(--line);
+    border-radius:999px;color:var(--gold-bright)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0}
+  .q{font-size:18px;margin:0 0 14px}
+  .opts{display:grid;gap:10px}
+  .opt{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;
+    text-align:left;color:var(--text);transition:border-color .12s, transform .12s}
+  .opt:hover{border-color:var(--gold);transform:translateX(2px)}
+  .opt.correct{border-color:var(--teal);background:rgba(53,192,160,.12);color:#bff0e4}
+  .opt.wrong{border-color:var(--red);background:rgba(232,69,69,.12)}
+  .opt:disabled{cursor:default;opacity:.92}
+  .feedback{margin-top:12px;font-size:14px;min-height:20px;color:var(--muted)}
+  .actions{display:flex;gap:10px;justify-content:center;margin-top:18px}
+  button{font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;font-size:13px;padding:12px 22px;
+    border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold-bright);cursor:pointer}
+  button.primary{background:var(--gold);color:#0a0a0a;font-weight:700;box-shadow:0 0 22px rgba(201,168,76,.4)}
+  button:hover{transform:translateY(-1px)}
+  .result{text-align:center}
+  .badge{font-family:'Bebas Neue',Impact,sans-serif;font-size:56px;text-transform:uppercase;font-style:italic;color:var(--gold-bright);
+    text-shadow:0 0 30px rgba(201,168,76,.5)}
+  .score{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--teal)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Story City · Grade 4 ELAR · TEKS §110.6</div>
+    <h1>Boss Battle Quiz</h1>
+    <div class="hud">
+      <span class="pill" id="progress">Question 1 / 12</span>
+      <span class="pill" id="score">Score 0</span>
+    </div>
+  </header>
+
+  <div class="card" id="quizCard">
+    <p class="q" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+    <div class="feedback" id="fb"></div>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="result">
+      <div class="eyebrow">Season Complete</div>
+      <div class="badge" id="badge">Rookie</div>
+      <p class="score" id="finalScore"></p>
+      <p id="finalNote" style="color:var(--muted);max-width:480px;margin:10px auto 0"></p>
+    </div>
+    <div class="actions"><button class="primary" onclick="restart()">Play Again</button></div>
+  </div>
+
+  <div class="actions" id="navBtns">
+    <button id="nextBtn" class="primary" onclick="next()" disabled>Next</button>
+  </div>
+</div>
+
+<script>
+const Q = [
+ {z:"Story City · Fiction", q:"A character trait describes what a character is like on the _____.", o:["outside","inside","weekends","the cover"], a:1, why:"Traits are about the inside — kind, brave, determined — not looks."},
+ {z:"Story City · Fiction", q:"Which word is a character TRAIT?", o:["tall","brown hair","determined","eleven"], a:2, why:"Determined describes what someone is like inside."},
+ {z:"Story City · Fiction", q:"The five parts of the story arc, in order, are _____.", o:["climax, end, start","exposition, rising action, climax, falling action, resolution","beginning, middle, middle, end","problem, solution, ending"], a:1, why:"Exposition → rising action → climax → falling action → resolution."},
+ {z:"Story City · Fiction", q:"Theme is _____.", o:["one word like 'light'","the lesson or message","the main character","how long the story is"], a:1, why:"Theme is the lesson, not the topic."},
+ {z:"Story City · Fiction", q:"In 'The Lantern Keeper,' the climax is _____.", o:["Mira lives on a hill","the lost family finds her light","Zee laughs","Mira buys a lantern"], a:1, why:"The climax is the big turn — after it, the problem is solved."},
+ {z:"Story City · Fiction", q:"An inference is _____.", o:["a guess with no proof","text clue + what you know","a direct quote","the title"], a:1, why:"Inference = clue from the text + your own knowledge."},
+ {z:"Word Beats · Poetry", q:"A simile uses the word _____.", o:["is","was","like or as","the"], a:2, why:"Simile = like/as. Metaphor = is."},
+ {z:"Word Beats · Poetry", q:"'The sidewalk is a river of shoes' is a _____.", o:["simile","rhyme","metaphor","question"], a:2, why:"No 'like' — it says the sidewalk IS a river. Metaphor."},
+ {z:"Word Beats · Poetry", q:"Giving a non-human thing a human action is _____.", o:["personification","rhythm","rhyme","alliteration"], a:0, why:"Personification: 'the crosswalk sings' — crosswalks can't sing."},
+ {z:"The Intel Map · Informational", q:"The central idea is _____.", o:["one small fact","what the whole text is mostly about","the author's name","a bold word"], a:1, why:"Central idea = the umbrella idea everything fits under."},
+ {z:"The Intel Map · Informational", q:"'First, then, finally' signals the _____ structure.", o:["compare/contrast","cause/effect","sequence","problem"], a:2, why:"First/then/finally = order = sequence."},
+ {z:"The Boss Battle · Argument", q:"A claim is _____.", o:["a fact nobody argues with","an arguable statement that takes a side","the title","a question"], a:1, why:"A claim takes a side someone could disagree with."}
+];
+
+let i=0, sc=0, locked=false;
+const qEl=document.getElementById('qtext'), oEl=document.getElementById('opts'),
+      fb=document.getElementById('fb'), prog=document.getElementById('progress'),
+      scEl=document.getElementById('score'), nb=document.getElementById('nextBtn');
+
+function render(){
+  locked=false; nb.disabled=true; fb.textContent="";
+  const it=Q[i];
+  qEl.innerHTML="<span style='font-family:JetBrains Mono,monospace;font-size:11px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase'>"+it.z+"</span><br>"+it.q;
+  oEl.innerHTML="";
+  it.o.forEach((t,x)=>{
+    const b=document.createElement('button'); b.className='opt'; b.textContent=t;
+    b.onclick=()=>pick(x); oEl.appendChild(b);
+  });
+  prog.textContent="Question "+(i+1)+" / "+Q.length;
+  scEl.textContent="Score "+sc;
+}
+function pick(x){
+  if(locked) return; locked=true; nb.disabled=false;
+  const it=Q[i], btns=[...oEl.children];
+  btns[it.a].classList.add('correct');
+  if(x===it.a){sc++; fb.innerHTML="<span style='color:var(--teal)'>✓ Correct.</span> "+it.why;}
+  else{btns[x].classList.add('wrong'); fb.innerHTML="<span style='color:var(--red)'>✗ Not quite.</span> "+it.why;}
+  btns.forEach(b=>b.disabled=true);
+  scEl.textContent="Score "+sc;
+}
+function next(){ i++; if(i<Q.length){render();} else{finish();} }
+function finish(){
+  document.getElementById('quizCard').classList.add('hidden');
+  document.getElementById('navBtns').classList.add('hidden');
+  const r=document.getElementById('resultCard'); r.classList.remove('hidden');
+  document.getElementById('finalScore').textContent="Final score: "+sc+" / "+Q.length;
+  let badge,note;
+  if(sc>=10){badge="Legend"; note="Bonus level unlocked — you're ready to write your own argument and cite your sources.";}
+  else if(sc>=7){badge="Pro"; note="Main level cleared — solid. Review the study guide and run it back for Legend.";}
+  else{badge="Rookie"; note="Training level complete — redo the Learn-tier frames this week and you'll climb fast.";}
+  document.getElementById('badge').textContent=badge;
+  document.getElementById('finalNote').textContent=note;
+}
+function restart(){ i=0; sc=0; document.getElementById('resultCard').classList.add('hidden');
+  document.getElementById('quizCard').classList.remove('hidden');
+  document.getElementById('navBtns').classList.remove('hidden'); render(); }
+render();
+</script>
+</body>
+</html>
