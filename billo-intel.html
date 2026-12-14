@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Billo Intel — Billo OS Knowledge Base | Billy Sorrells</title>
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--lime:#2DD6AE;--lime-ink:#041714}body{background:#000;color:#F3F3F3}
+.bi{--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.18);--dim:#A1A1A1;--panel:#0D0D10;--panel2:#141418;
+  --teal:#2DD6AE;--purple:#9B81B6;--warn:#F2B13C;--bad:#FF5F5F;
+  font-family:"Outfit",system-ui,sans-serif;color:#F3F3F3;background:#000;min-height:100vh}
+.bi *{box-sizing:border-box}.bi a{color:var(--teal);text-decoration:none}
+.bi-wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.bi-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bi-brand{font-weight:700;font-size:15px;color:#fff}.bi-brand b{color:var(--teal)}
+.bi-pill{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor}
+.bi-hero{padding:clamp(48px,7vw,80px) 0 24px}
+.bi-kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);display:flex;gap:10px;align-items:center;margin:0 0 14px}
+.bi-kicker::before{content:"";width:22px;height:2px;background:var(--teal)}
+.bi-h1{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(46px,8vw,104px);line-height:.92;margin:0 0 16px}
+.bi-h1 em{font-style:normal;color:var(--teal)}
+.bi-lede{color:#D9D9DE;max-width:62ch;font-size:clamp(16px,1.5vw,19px);line-height:1.55}
+.bi-search{margin:20px 0;width:100%;max-width:520px;background:var(--panel2);border:1px solid var(--line2);color:#fff;padding:14px 16px;font:400 15px "Outfit",sans-serif}
+.bi-search:focus{outline:2px solid var(--teal);outline-offset:2px}
+.bi-tags{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px}
+.bi-tag{background:none;border:1px solid var(--line2);color:var(--dim);padding:7px 12px;font:500 12.5px "Outfit",sans-serif;cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
+.bi-tag.on{background:var(--teal);color:var(--lime-ink);border-color:var(--teal)}
+.bi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;padding-bottom:60px}
+.bi-card{background:var(--panel);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:10px}
+.bi-card .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bi-card h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;margin:0;letter-spacing:.01em}
+.bi-card .tag{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:1px solid currentColor;color:var(--purple);white-space:nowrap}
+.bi-card .facts{font-size:13.5px;color:var(--dim);line-height:1.5;margin:0}
+.bi-card .facts b{color:#fff}
+.bi-card .links{font-family:"JetBrains Mono",monospace;font-size:11.5px;display:flex;gap:10px;flex-wrap:wrap}
+.bi-card .verdict{border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--teal)}
+.bi-card .verdict b{color:var(--teal)}
+.bi-foot{border-top:1px solid var(--line);padding:20px 0 44px;color:var(--dim);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body class="bi">
+<div class="bi-wrap">
+
+  <div class="bi-top">
+    <div class="bi-brand">Billo<b>Intel</b> <span style="color:var(--dim);font-weight:400">· Billo OS knowledge base</span></div>
+    <div style="display:flex;gap:8px"><span class="bi-pill" style="color:var(--teal)">Live</span><span class="bi-pill" style="color:var(--dim)">9 entries</span></div>
+  </div>
+
+  <div class="bi-hero">
+    <p class="bi-kicker">Billo Tech · Intel</p>
+    <h1 class="bi-h1">What we <em>tore down</em></h1>
+    <p class="bi-lede">Every app and system reverse-engineered this cycle — what it is, how it works, and what the Billo-own build does 1000× better. Written into Billo OS (one database) and Billo Tech (the hive).</p>
+  </div>
+
+  <input class="bi-search" id="q" placeholder="Search the intel… (e.g. stremio, vlc, obs, ertatv, cinema hd, hisd)">
+  <div class="bi-tags" id="tags"></div>
+  <div class="bi-grid" id="grid"></div>
+
+  <footer class="bi-foot">
+    <span>© 2026 Billy Sorrells Entertainment · BilloTech</span>
+    <span>Billo Intel · one database (BILLO) · every teardown cites its source</span>
+  </footer>
+
+</div>
+
+<script>
+const K = [
+ {tag:"reverse-engineer", t:"Stremio", facts:"The shell is empty — all content comes from <b>addons</b> (Cinemeta=metadata, Torrentio=torrent streams, OpenSubtitles) over a simple HTTP protocol: <b>manifest.json → /catalog → /meta → /stream</b>. Playback via stremio-shell (Qt + libmpv) or stremio-web (React). History via Trakt; premium streams via Real-Debrid.", links:["github.com/Stremio/stremio-core"], verdict:"1000× = Billo Hub — browser-native, addon-protocol compatible (inherits every existing addon), channels on top, watch history = Billo OS events."},
+ {tag:"reverse-engineer", t:"VLC (libVLC)", facts:"Plays everything because of a tiny core + ~500 swappable <b>modules</b> (demuxers, codecs, filters, outputs) over ffmpeg/libavcodec. The 'secret' isn't magic — it's a plugin architecture over libav.", links:["videolan.org", "wiki.videolan.org/Hacker_Guide/Core"], verdict:"1000× = Billo Player — browser-native, same 'play anything' + channels + capture + clips + Billo OS events."},
+ {tag:"reverse-engineer", t:"OBS Studio", facts:"A <b>scene → source → encoder → output</b> pipeline. Sources (display/game/window/browser/media), audio mixer, hardware encoders, RTMP output, virtual cam, plugin system.", links:["docs.obsproject.com/backend-design"], verdict:"1000× = the capture lane inside Billo Player + Billo Live — screen/cam into a scene, record a clip, push to the channel."},
+ {tag:"retro-tv", t:"Retro TV stack", facts:"Schedulers (ErsatzTV, Tunarr, DizqueTV) turn your library into 24/7 channels via FFmpeg playout + bumpers + watermark. Aggregators (TV Viewer — 8,000+ crowdsourced channels; HackerTV — feed→channel).", links:["github.com/ErsatzTV/legacy","github.com/chrisbenincasa/tunarr","github.com/tv-viewer-app/tv_viewer"], verdict:"1000× = Billo Channels — browser-native, AI auto-DJ, decade simulator, comedy/school lanes, one database."},
+ {tag:"streaming-apps", t:"Movie/TV apps — rated", facts:"<b>Cinema HD = dead</b> (dev abandoned, domains seized). BeeTV/TeaTV/Nova/MovieHD = blocked/discontinued. The whole scraper scene died when hosters + sideloading collapsed. Stremio (9.5) is the free winner; legal free = Tubi + Pluto TV; paid = Netflix/Max.", links:["firestick.io/blog/cinema-hd-alternatives","firesticktricks.com/popular-apps-shutdown.html"], verdict:"The third-party APK route is dying — which is why owning your content on Billo is the play."},
+ {tag:"hisd", t:"HISD vendor playbook", facts:"Become a vendor: IonWave portal → win a specific award → forms. CH(LOCAL) dollar lines ($100k competitive, $1M board). Code of Silence from bid download. CIQ + Form 1295. HUB goals 20/25%. Fast lane: freelance RLA content-contributor RFP (open to Dec 18, 2026).", links:["houstonisd.ionwave.net","supplierdiversity.com/how-to-become-a-vendor-for-houston-isd"], verdict:"Wire Story City as BSE LLC dba Story City Learning; Brandy takes the freelance lane now."},
+ {tag:"curriculum", t:"Story City — 4th grade ELAR", facts:"4 weeks, TEKS §110.6, HISD NES model. Every 45-min lesson = 3 tiers (Learn/Secure/Accelerate) + slide deck + tier-specific speaker notes + answer keys + DOL. Per week: quiz, study guide, homework, teacher guide, generative prompts. Gamified: Rookie/Pro/Legend, boss battles, Street Cred.", links:["story-city-learning.netlify.app"], verdict:"Licensable, district-ready, original content (no copyright)."},
+ {tag:"speaking", t:"TEDx Brewster Park ED", facts:"Hosted by New Elementary Teachers Alliance (NETA), theme 'Be EmpowerED to Shape the Future of Education.' Rita Pierson = the champion anchor; Schleicher/OECD = the data lane. Billy's lane: the voice/entertainment + standards guy.", links:["tedxbrewsterpark.com","ted.com/tedx/events/64310"], verdict:"Talk: 'Every Kid Needs a Champion — and a Game.'"},
+ {tag:"operations", t:"Gmail teardown", facts:"Cancel: TV Remote $4.99/wk (~$260/yr, trial auto-converted), Final Draft (Billo Draft replaces it), Google AI Ultra 20TB $99.99/mo (downgrade). Fix: Prime paused payment method. Broken download: '001 - Funniest Wins, Finally.downiepart' (incomplete Downie) — re-grab from YouTube.", links:["gmail.com"], verdict:"~$1,400/yr back, nothing lost."}
+];
+const grid=document.getElementById('grid'), tags=document.getElementById('tags'), q=document.getElementById('q');
+const cats=[...new Set(K.map(k=>k.tag))];
+function render(filter='', cat=''){
+  grid.innerHTML='';
+  K.filter(k=>(!cat||k.tag===cat) && (!filter || (k.t+' '+k.facts+' '+k.verdict).toLowerCase().includes(filter))).forEach(k=>{
+    const d=document.createElement('div'); d.className='bi-card';
+    d.innerHTML=`<div class="t"><h3>${k.t}</h3><span class="tag">${k.tag}</span></div>
+      <p class="facts">${k.facts}</p>
+      <div class="links">${k.links.map(l=>`<a href="https://${l}" target="_blank">${l.split('/')[0]} ↗</a>`).join('')}</div>
+      <div class="verdict"><b>Billo:</b> ${k.verdict}</div>`;
+    grid.appendChild(d);
+  });
+}
+function renderTags(){
+  tags.innerHTML='<button class="bi-tag on" onclick="setCat('')">All</button>'+cats.map(c=>`<button class="bi-tag" data-c="${c}" onclick="setCat('${c}')">${c}</button>`).join('');
+}
+window.setCat=function(c){ document.querySelectorAll('.bi-tag').forEach(b=>b.classList.toggle('on',b.dataset.c===c||(c===''&&b.textContent==='All'))); render(q.value.trim().toLowerCase(),c); };
+q.addEventListener('input',()=>render(q.value.trim().toLowerCase(), [...document.querySelectorAll('.bi-tag.on')].map(b=>b.dataset.c).filter(Boolean)[0]||''));
+renderTags(); render();
+</script>
+</body>
+</html>
