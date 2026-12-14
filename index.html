@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brandy's Brain Trust — 4th Grade ELAR · HISD</title>
+<style>
+  :root{
+    --bg:#0a0a0a; --panel:#141414; --panel2:#1c1c1c; --line:rgba(201,168,76,.22);
+    --gold:#c9a84c; --gold-bright:#e8c764; --red:#d63031; --red-bright:#e84545;
+    --text:#ece6d8; --muted:#9c9584; --green:#35c07f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:'DM Sans',Helvetica,Arial,sans-serif;line-height:1.55;
+    background-image:radial-gradient(900px 500px at 85% -10%, rgba(201,168,76,.12), transparent 60%),
+                     radial-gradient(700px 500px at -10% 110%, rgba(214,48,49,.10), transparent 60%);}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 22px 80px}
+  header{padding:28px 0 8px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:'JetBrains Mono',monospace;letter-spacing:.35em;text-transform:uppercase;
+    font-size:11px;color:var(--gold);margin:0 0 10px}
+  h1{font-family:'Bebas Neue',Impact,'Arial Black',sans-serif;font-weight:900;font-style:italic;
+    text-transform:uppercase;letter-spacing:.02em;font-size:54px;line-height:.95;margin:0 0 10px;
+    text-shadow:0 0 30px rgba(201,168,76,.45)}
+  .sub{color:var(--muted);max-width:720px;font-size:15px}
+  .badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--gold-bright);
+    margin:0 8px 8px 0}
+  .badge.live{color:#0a0a0a;background:var(--red-bright);border-color:var(--red-bright);font-weight:700}
+  section{margin-top:34px}
+  h2{font-family:'Bebas Neue',Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;
+    font-size:24px;margin:0 0 14px;color:var(--gold-bright)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+    transition:transform .15s ease, border-color .15s ease}
+  .card:hover{transform:translateY(-2px);border-color:var(--gold)}
+  .card h3{margin:0 0 6px;font-size:16px;color:#fff}
+  .card p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+  a{color:var(--gold-bright);text-decoration:none;border-bottom:1px solid transparent}
+  a:hover{border-bottom:1px solid var(--gold-bright)}
+  .file{display:flex;justify-content:space-between;gap:8px;align-items:center;
+    background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:7px 0;font-size:13px}
+  .file .tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{position:relative;padding:0 0 14px 40px;counter-increment:s;font-size:14px;color:var(--text)}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+    background:var(--gold);color:#0a0a0a;font-weight:800;font-family:'JetBrains Mono',monospace;font-size:13px;
+    display:flex;align-items:center;justify-content:center}
+  .steps li b{color:#fff}
+  .callout{background:linear-gradient(180deg,rgba(214,48,49,.14),rgba(214,48,49,.05));
+    border-left:4px solid var(--red);border-radius:8px;padding:14px 16px;font-size:14px;margin:14px 0}
+  .callout.gold{background:linear-gradient(180deg,rgba(201,168,76,.14),rgba(201,168,76,.04));border-left-color:var(--gold)}
+  .mono{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--panel2);border:1px solid var(--line);
+    padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre;color:#d8d0bb}
+  .foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+  @media(max-width:640px){h1{font-size:38px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Story City Learning · BSE LLC · Sorrells Family</p>
+    <h1>Brandy's Brain Trust</h1>
+    <p class="sub">4th Grade English Language Arts &amp; Reading — Houston ISD. Four weeks, three tiers every lesson
+      (Learn / Secure / Accelerate), HISD NES model. Quizzes, study guides, homework, slide decks with tier-specific
+      speaker notes, answer keys, and the gamified street-game layer. Licensable and district-ready.</p>
+    <div style="margin-top:14px">
+      <span class="badge">Grade 4 · ELAR</span>
+      <span class="badge">TEKS §110.6</span>
+      <span class="badge">45-min · NES</span>
+      <span class="badge live">● DOL + Answer Keys</span>
+      <span class="badge">Canva · Chromebook</span>
+    </div>
+  </header>
+
+  <section id="get-here">
+    <h2>01 · How To Get Here (the share log)</h2>
+    <div class="callout gold">
+      <b>One link. No attachments.</b> Everything below is in one folder. You share the folder "Anyone with the link,"
+      Brandy clicks once, signs in with her own Google account, and it all pulls through. Her login stays on her end.
+    </div>
+    <ol class="steps">
+      <li><b>Open Drive</b> → drive.google.com → <b>+ New → Folder</b> → name it <span class="mono" style="padding:2px 6px">Brandy Brain Trust — 4th ELAR</span>.</li>
+      <li><b>Upload everything.</b> Zip the whole <span class="mono" style="padding:2px 6px">hisd-brandy-4th-elar</span> folder (or drag it in), or upload this <span class="mono" style="padding:2px 6px">index.html</span> plus the <span class="mono" style="padding:2px 6px">00-… / 01-… / 02-… / 03-…</span> folders as-is.</li>
+      <li><b>Share the folder</b> → right-click → <b>Share</b> → under "General access" choose <b>Anyone with the link</b> → role <b>Viewer</b> (or <b>Commenter</b> so she can leave notes).</li>
+      <li><b>Copy the link</b> → text it or drop it in Teams to Brandy. Done. She opens it and sees this page + all files.</li>
+      <li><b>Optional live URL:</b> publish this page to GitHub Pages / Cloudflare Pages / Netlify so the link is a real web address (best if you want a permanent "Billo Tech page").</li>
+    </ol>
+    <p class="mono"># Composio path (connects your accounts; the link is still Drive):
+composio whoami
+composio link googledrive
+# then the google-drive script: create folder → upload → share:
+python scripts/google-drive.py folders create "Brandy Brain Trust - 4th ELAR"
+python scripts/google-drive.py files upload ./hisd-brandy-4th-elar.zip --parent &lt;FOLDER_ID&gt;
+python scripts/google-drive.py share &lt;FOLDER_ID&gt; --email brandy@example.com --role reader</p>
+  </section>
+
+  <section id="curriculum">
+    <h2>02 · The Curriculum — 4 Weeks</h2>
+    <div class="grid">
+      <div class="card"><h3>Week 1 · Story City</h3><p>Fiction — character, plot, theme.</p><a href="01-curriculum/week-1-fiction.md">Open Week 1 →</a></div>
+      <div class="card"><h3>Week 2 · Word Beats</h3><p>Poetry &amp; figurative language.</p><a href="01-curriculum/week-2-poetry-figurative.md">Open Week 2 →</a></div>
+      <div class="card"><h3>Week 3 · The Intel Map</h3><p>Informational text — central idea, evidence, text features.</p><a href="01-curriculum/week-3-informational.md">Open Week 3 →</a></div>
+      <div class="card"><h3>Week 4 · The Boss Battle</h3><p>Argumentative text &amp; research — claim, evidence, reasoning.</p><a href="01-curriculum/week-4-argument-research.md">Open Week 4 →</a></div>
+    </div>
+    <div class="file"><span>Scope &amp; sequence + TEKS map + lesson template</span><span class="tag">01-curriculum/README.md</span></div>
+    <div class="file"><span>Interactive gamified quiz (works offline on Chromebooks)</span><span class="tag">03-deployment/interactive-quiz.html</span></div>
+    <div class="file"><span>Google Sheet master (4 wks × days × activity × TEKS)</span><span class="tag">03-deployment/master-sheet.csv</span></div>
+  </section>
+
+  <section id="vendor">
+    <h2>03 · Vendor Playbook (HISD)</h2>
+    <div class="grid">
+      <div class="card"><h3>Registration Workflow</h3><p>IonWave → award → forms, the full HOW.</p><a href="00-vendor-entry/01-hisd-vendor-registration-workflow.md">Open →</a></div>
+      <div class="card"><h3>Entity Wiring</h3><p>Sorrells-family structure, IP, fast lanes.</p><a href="00-vendor-entry/02-sorrells-family-entity-wiring.md">Open →</a></div>
+      <div class="card"><h3>Compliance Checklist</h3><p>W-9, CIQ, 1295, HUB, insurance, bonds.</p><a href="00-vendor-entry/03-compliance-forms-checklist.md">Open →</a></div>
+    </div>
+    <div class="callout">
+      <b>Fastest door:</b> HISD's freelance <b>"Reading &amp; Language Arts content contributor"</b> RFP is open through
+      <b>Dec 18, 2026</b> — individual-only, W-9 in own name, no insurance friction. That's Brandy's lane, now.
+    </div>
+  </section>
+
+  <section id="game">
+    <h2>04 · The Game (Street-Game / Entertainment Layer)</h2>
+    <div class="file"><span>XP, badges, boss battles, street-cred economy, escape-room reviews</span><span class="tag">02-gamification/gamification-layer.md</span></div>
+    <div class="file"><span>Canva template spec + Canvas / Quizizz / Blooket / Genially mapping</span><span class="tag">03-deployment/canva-and-multiformat.md</span></div>
+  </section>
+
+  <div class="foot">
+    Built for Brandy (HISD curriculum designer) &amp; BSE LLC · Sources: HISD Purchasing Services, TEA ELAR TEKS §110.6,
+    Canva for Education. Original lesson content — licensable, no third-party copyright.
+  </div>
+</div>
+</body>
+</html>
